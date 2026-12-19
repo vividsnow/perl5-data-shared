@@ -83,7 +83,7 @@ jobs:
       - uses: shogo82148/actions-setup-perl@v1
         with:
           perl-version: '5.40'
-      - run: cpanm -n Test::Kwalitee Test::Pod Test::Pod::Coverage
+      - run: cpanm -n Class::XSAccessor@1.19 Test::Kwalitee Test::Pod Test::Pod::Coverage
       - run: cpanm -n --with-recommends --installdeps .
       - run: perl Makefile.PL && make && AUTHOR_TESTING=1 prove xt/manifest.t && make distdir
       # Validate the files and META that ship, from the release directory.
